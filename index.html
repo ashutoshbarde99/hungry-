@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"content="width=device-width,initial-scale=1.0">
+    <title> Hungry - home</title>
+    <style>
+        .footer{
+    margin-top:50px;
+    background:#030405;
+    color:white;
+}
+
+.footer-top{
+    background:#232F3E;
+    text-align:center;
+    padding:15px;
+}
+
+.footer-top a{
+    color:white;
+    text-decoration:none;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:space-around;
+    padding:40px 20px;
+    flex-wrap:wrap;
+}
+
+.footer-links h3{
+    margin-bottom:10px;
+}
+
+.footer-links p{
+    margin:8px 0;
+    color:#ddd;
+}
+
+.footer-bottom{
+    text-align:center;
+    padding:20px;
+    border-top:1px solid #444;
+}
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'segoe ui', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+        }
+        navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+        .nav-logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#d82020;
+    text-decoration:none;
+}
+    .nav-search {
+            flex: 1;
+            display: flex;
+            max-width: 800px;
+            margin: 0 20px;
+        }
+
+        .nav-search input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgb(255, 209, 3);
+            border-radius: 20px 0 0 4px;
+            outline: none;
+        }
+
+        .nav-search button {
+            background-color: #febd69;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: bold;
+        }
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+        .nav-links a {
+            color: rgb(241, 2, 2);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .cart-count {
+            background-color: #f08804;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: bold;
+            vertical-align: top;
+            margin-left: 2px;
+        }
+
+
+        .hero {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(234,237,237,1)), 
+                        url('https://wallpaperaccess.com/full/1312729.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            width: 100%;
+        }
+
+    
+        .main-container {
+            max-width: 1500px;
+            margin: -100px auto 40px auto;
+            padding: 0 20px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+    background-color: rgb(255, 208, 0);
+    padding: 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+.product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border-radius: 20px;
+    display: block;
+}
+        .product-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .product-title {
+        font-width: bold;
+            font-size: 20px;
+            font-weight: 600;
+            color: #111;
+            margin-bottom: 8px;
+            height: 44px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-lineclamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 15px;
+        }
+
+        .order-now {
+            background-color: #ffd814;
+            border: 1px solid #fcd200;
+            border-radius: 20px;
+            padding: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #f7ca00;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            navbar {
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px;
+            }
+            .nav-search {
+                width: 100%;
+                margin: 5px 0;
+            }
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .hero {
+                height: 150px;
+            }
+            .main-container {
+                margin-top: -20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <navbar>
+
+        <a href="index.html" class="nav-logo" id="logo-text">Hungry</a>
+         <a href="index.html" class="nav-logo" id="logo-text">📍..</a>
+        <div class="nav-search">
+            <input type="text" id="searchInput" placeholder="Search food...">
+            <button onclick="searchFood()">Search</button>
+        </div>
+        <div class="nav-links">Hello, Sign in</a>
+
+<a href="orders.html" id="orders-text">My Orders</a>
+
+<a href="cart.html" id="cart-text">
+    🛒 Cart <span class="cart-count" id="cart-count">0</span>
+</a>
+        </div>
+    </navbar>
+
+    <div class="hero"></div>
+
+    <div class="main-container">
+        <div class="product-grid" id="product-grid">
+            </div>
+    </div>
+ 
+
+</html>
+
+    <script>
+          function openProduct(productId) {
+    localStorage.setItem("selectedProduct", productId);
+    window.location.href = "product.html";
+}
+        const products = [
+            {
+    id: 1,
+    name: "Veg Burger",
+    price: 99,
+    image: "https://i.pinimg.com/originals/88/70/43/8870437f007cfc8dedb7580ef9e9d911.jpg",
+    description: "Crispy burger",
+    deliveryTime: "20-25 min"
+            },
+    {
+    id: 2,
+    name: "cold coffee",
+    price: 100,
+    image: "https://cdn.pixabay.com/photo/2021/01/06/10/11/coffee-5893926_1280.jpg",
+    description: "Crispy burger",
+    deliveryTime: "20-25 min"
+},
+{
+    id: 3,
+    name: "Cheesy Corn Delight Pizza",
+    price: 289,
+    image: "https://www.crazycheesy.com/wp-content/uploads/2022/11/CHEESY-CORN-DELIGHT-PIZZA.jpg",
+    description: "Home Made Creamy N Cheessy American Corn Topping, Mozzarella Cheese, Orange Cheddar Cheese, Red Paprika, Black Olives",
+    deliveryTime: "20-25 min"
+},
+{
+    id: 4,
+    name: "French Fries Classic Salted",
+    price: 179,
+    image: "https://www.crazycheesy.com/wp-content/uploads/2023/01/FRENCH-FRIES-CLASSIC-SALTED.jpg",
+    description: "Simple, crispy, perfectly salted perfection",
+    deliveryTime: "20-25 min"
+},
+{
+    id: 5,
+    name: "Paneer Tandoori Momos 6 Piec",
+    price: 201.50,
+    image: "https://5.imimg.com/data5/SELLER/Default/2025/7/525840582/BW/YY/TK/182045700/tandoori-paneer-momos-1000x1000.jpg",
+    description: "Paneer momos marinated in authentic tandoor masala slowly cooked in tandoor to perfection, served with red chutney and mayonnaise.",
+    deliveryTime: "20-25 min"
+},
+{
+    id: 6,
+    name: "mini meal platter combo",
+    price: 150,
+    image: "https://static.vecteezy.com/system/resources/previews/016/283/579/large_2x/indian-mini-meal-parcel-platter-combo-thali-with-chole-masala-roti-dal-tarka-jeera-rice-salad-free-photo.jpg",
+    description: "Crispy burger",
+    deliveryTime: "20-25 min"
+},
+{
+    id: 7,
+    name: "veg biryani",
+    price: 175,
+    image: "https://media.istockphoto.com/id/1363306860/photo/veg-biryani.jpg?s=170667a&w=0&k=20&c=mVUY6MBmRxjCuHLiKDwrOPQyb8F3bgd_YAEJI5S4NlQ=",
+    description: "Crispy burger",
+    deliveryTime: "20-25 min"
+},
+{
+    id: 8,
+    name: "gulab jamun",
+    price: 130,
+    image: "https://www.funfoodfrolic.com/wp-content/uploads/2020/07/Gulab-Jamun-Thumbnail.jpg",
+    description: "Fragrant basmati, fresh veggies, and rich spices—Veg Biryani delivered hot to your door Wholesome, aromatic, and 100% vegetarian—your perfect biryani moment awaits.Slow-cooked Veg Biryani with raita—comfort in every bite, delivered fresh.",
+    deliveryTime: "20-25 min"
+},
+{
+    id: 9,
+    name: "20% OFF",
+    price: 199,
+    image: "https://www.frugalfeeds.com.au/wp-content/uploads/2021/11/30-Days-30-Deals-20-off.jpg",
+    description: "Savour the flavour – 20% off Veg Biryani today Aromatic Veg Biryani, now 20% less – order hot & fresh! Your favourite Veg Biryani, 20% tastier on the bill.Spice, aroma, and 20% savings – dig in now Hot Veg Biryani + Cool 20% Off = Perfect Meal.",
+    deliveryTime: "20-25 min"
+},
+{
+    id: 10,
+    name: "Spicy Chicken Burger",
+    price: 129,
+    image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086",
+    description: "Juicy chicken burger with spicy sauce & fresh veggies.",
+    deliveryTime: "20-25 min"
+},
+{
+    id: 11,
+    name: "Paneer Wrap",
+    price: 110,
+    image: "https://images.unsplash.com/photo-1626074353765-517a681e40be",
+    description: "Soft wrap filled with spicy paneer & veggies.",
+    deliveryTime: "15-20 min"
+},
+{
+    id: 12,
+    name: "Veg Cheese Sandwich",
+    price: 80,
+    image: "https://images.unsplash.com/photo-1550507992-eb63ffee0847",
+    description: "Grilled sandwich with cheese & fresh vegetables.",
+    deliveryTime: "10-15 min"
+},
+{
+    id: 13,
+    name: "Masala Maggie",
+    price: 60,
+    image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d",
+    description: "Spicy instant noodles with Indian masala twist.",
+    deliveryTime: "10 min"
+},
+{
+    id: 14,
+    name: "Chocolate Brownie",
+    price: 120,
+    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c",
+    description: "Soft chocolate brownie with rich cocoa flavor.",
+    deliveryTime: "10-15 min"
+},
+{
+    id: 15,
+    name: "Strawberry Shake",
+    price: 110,
+    image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699",
+    description: "Creamy strawberry milkshake topped with cream.",
+    deliveryTime: "10-15 min"
+},
+{
+    id: 16,
+    name: "Veg Manchurian",
+    price: 140,
+    image: "https://img.magnific.com/premium-photo/veg-manchurian-popular-indochinese-food-made-cauliflower-florets-other-vegetable-served-white-plate-rustic-wooden-table-selective-focus_726363-656.jpg?w=1380",
+    description: "Crispy veg balls in spicy manchurian sauce.",
+    deliveryTime: "20-25 min"
+},
+{
+    id: 17,
+    name: "Hakka Noodles",
+    price: 130,
+    image: "https://www.whiskaffair.com/wp-content/uploads/2020/03/Hakka-Noodles-2-3.jpg",
+    description: "Street-style noodles with vegetables & sauces.",
+    deliveryTime: "20 min"
+},
+{
+    id: 18,
+    name: "Margherita Pizza",
+    price: 179,
+    image: "https://www.acouplecooks.com/wp-content/uploads/2022/10/Margherita-Pizza-093.jpg",
+    description: "Classic cheese pizza with tomato & basil.",
+    deliveryTime: "25-30 min"
+},
+{
+    id: 19,
+    name: "Aloo Paratha",
+    price: 70,
+    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950",
+    description: "Stuffed potato paratha with butter & curd.",
+    deliveryTime: "15-20 min"
+},
+{
+    id: 20,
+    name: "Idli Sambar",
+    price: 60,
+    image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0",
+    description: "Soft idli served with hot sambar & chutney.",
+    deliveryTime: "10-15 min"
+},
+{
+    id: 21,
+    name: "cup ice cream",
+    price: 150,
+    image: "https://static.vecteezy.com/system/resources/previews/047/424/468/non_2x/ice-cream-cup-isolated-on-transparent-background-free-png.png",
+    description: "cups Your favourite flavours in big, medium and small cups to suit your taste and needs. It's the classic way to enjoy ice cream",
+    deliveryTime: "20 min"
+},
+{
+    id: 22,
+    name: "Veg Fried Rice",
+    price: 120,
+    image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b",
+    description: "Chinese style fried rice with veggies & sauces.",
+    deliveryTime: "20 min"
+},
+{
+    id: 23,
+    name: "Cold Coffee Frappe",
+    price: 120,
+    image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c",
+    description: "Thick iced coffee with cream & chocolate drizzle.",
+    deliveryTime: "10-15 min"
+},
+{
+    id: 24,
+    name: "Gulab Jamun",
+    price: 150,
+    image: "https://www.funfoodfrolic.com/wp-content/uploads/2020/07/Gulab-Jamun-Thumbnail.jpg",
+    description: "Soft sweet balls soaked in sugar syrup.",
+    deliveryTime: "10 min"
+}
+];  
+        localStorage.setItem("products", JSON.stringify(products));
+function searchFood() {
+    const searchText = document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+    const filteredProducts = products.filter(product =>
+        product.name.toLowerCase().includes(searchText)
+    );
+
+    const grid = document.getElementById("product-grid");
+
+    grid.innerHTML = filteredProducts.map(product => `
+      <div class="product-card" onclick="openProduct(${product.id})">
+            <img src="${product.image}" alt="${product.name}" class="product-image">
+            <div>
+                <div class="product-title">${product.name}</div>
+                <div class="product-price">₹${product.price}</div>
+            </div>
+            <button class="add-to-cart-btn" onclick="addToCart(${product.id})">
+                Add to Cart
+            </button>
+        </div>
+    `).join('');
+}
+
+// Initialize
+displayProducts();
+updateCartCount();
+checkUserLogin();
+        // Render products dynamically
+        function displayProducts() {
+    const grid = document.getElementById('product-grid');
+
+    grid.innerHTML = products.map(product => `
+        <div class="product-card" onclick="openProduct(${product.id})">
+            <img src="${product.image}" class="product-image">
+            
+            <div>
+                <div class="product-title">${product.name}</div>
+                <div class="product-price">₹${product.price}</div>
+            </div>
+
+            <button onclick="event.stopPropagation(); addToCart(${product.id})">
+                Add to Cart
+            </button>
+        </div>
+            `).join('');
+        }
+
+        // Add item to cart storage
+        function addToCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const item = products.find(p => p.id === productId);
+            
+            const existingItem = cart.find(p => p.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        // Update total items badge
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').innerText = totalCount;
+        }
+
+        // Check if user is logged in
+        function checkUserLogin() {
+            const user = localStorage.getItem('userEmail');
+            if (user) {
+                document.getElementById('user-greeting').innerText = `Hello, ${user.split('@')[0]}`;
+            }
+        }
+
+        // Initialize
+        displayProducts();
+        updateCartCount();
+        checkUserLogin();
+    </script>
+    <div class="footer">
+
+    <div class="footer-top">
+        <a href="#">Back to Top ↑</a>
+    </div>
+
+    <div class="footer-links">
+
+        <div>
+            <h3>Get to Know Us</h3>
+            <p>About Us</p>
+            <p>Contact Us</p>
+            <p>Careers</p>
+        </div>
+
+        <div>
+            <h3>For Restaurants</h3>
+            <p>Partner With Us</p>
+            <p>Delivery Jobs</p>
+            <p>Business Account</p>
+        </div>
+
+        <div>
+            <h3>Connect</h3>
+            <p>Instagram</p>
+            <p>Facebook</p>
+            <p>Twitter</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        🍔 Hungry 2026
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hungry Login System Pro</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(120deg,#f0f2f5,#ffffff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.card{
+    width:420px;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#ffb703;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+button:hover{
+    background:#faa307;
+}
+
+.hidden{display:none;}
+
+.small{
+    font-size:12px;
+    color:gray;
+    text-align:center;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+}
+.success{
+    color:green;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2> Hungry Login </h2>
+
+
+<div id="step1">
+    <label>email or no</label>
+    <input type="text" id="phone" placeholder="">
+
+    <div id="msg1" class="error"></div>
+
+    <button onclick="sendOTP()">Send OTP</button>
+</div>
+
+
+<div id="step2" class="hidden">
+    <p class="small">OTP sent to your number</p>
+
+    <input type="text" id="otpInput" placeholder="Enter OTP">
+
+    <div id="msg2" class="error"></div>
+
+    <div id="msg3" class="success"></div>
+
+    <button onclick="verifyOTP()">Verify OTP</button>
+
+    <p class="small" id="timerText"></p>
+
+    <button onclick="resendOTP()" id="resendBtn" class="hidden">
+        Resend OTP
+    </button>
+</div>
+
+</div>
+
+<script>
+
+let systemOTP = "";
+let timer = 30;
+let interval;
+let attempts = 0;
+let maxAttempts = 3;
+
+
+function sendOTP(){
+
+    let phone = document.getElementById("phone").value;
+
+    if(phone.length < 10){
+        document.getElementById("msg1").innerText = "Enter valid mobile number";
+        return;
+    }
+
+    document.getElementById("msg1").innerText = "";
+
+   
+    systemOTP = Math.floor(1000+ Math.random()*9000);
+
+    console.log("DEBUG OTP:", systemOTP);
+
+    alert("Your OTP is: " + systemOTP);
+
+  
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+
+    startTimer();
+}
+
+
+function verifyOTP(){
+
+    let userOTP = document.getElementById("otpInput").value;
+
+    if(attempts >= maxAttempts){
+        document.getElementById("msg2").innerText =
+        "Too many attempts! Try again later.";
+        return;
+    }
+
+    if(userOTP == systemOTP){
+        document.getElementById("msg3").innerText =
+        "Login Successful";
+
+        localStorage.setItem("user","hungry-user");
+
+        setTimeout(()=>{
+            window.location.href = "index.html";
+        },1500);
+    }
+    else{
+        attempts++;
+        document.getElementById("msg2").innerText =
+        "Wrong OTP! Attempts left: " + (maxAttempts - attempts);
+    }
+}
+
+
+function startTimer(){
+
+    timer = 30;
+    document.getElementById("timerText").innerText =
+    "Resend OTP in 30s";
+
+    document.getElementById("resendBtn").classList.add("hidden");
+
+    interval = setInterval(() => {
+
+        timer--;
+
+        document.getElementById("timerText").innerText =
+        "Resend OTP in " + timer + "s";
+
+        if(timer <= 0){
+            clearInterval(interval);
+
+            document.getElementById("timerText").innerText =
+            "You can resend OTP now";
+
+            document.getElementById("resendBtn").classList.remove("hidden");
+        }
+
+    },1000);
+}
+
+
+function resendOTP(){
+
+    systemOTP = Math.floor(1000 + Math.random()*9000);
+
+    console.log("NEW OTP:", systemOTP);
+
+    alert("New OTP sent: " + systemOTP);
+
+    startTimer();
+}
+
+
+document.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){
+        verifyOTP();
+    }
+});
+
+</script>
+
+</body>
+</html>
